@@ -7,8 +7,8 @@
   <meta name="description"
     content="Enter Yoyohiku’s Arcade. Find social links, the Current Cabinet, and the weekly Arcade Hours stream schedule.">
   <title>Yoyohiku | The Arcade Dweller</title>
-  <meta name="theme-color" content="#1c0736">
-  <link rel="icon" href="asset/images/arcade-ghost.jpg">
+  <meta name="theme-color" content="#0a0618">
+  <link rel="icon" href="asset/images/arcade-ghost.png">
 
   <!-- Social previews: shared links show this title, text and picture.
        Update the URLs if the site lives somewhere other than GitHub Pages. -->
@@ -22,7 +22,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titan+One&amp;family=Press+Start+2P&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap">
   <link rel="stylesheet" href="css/style.css">
 
   <script src="js/schedule.js" defer></script>
@@ -30,95 +30,111 @@
   <script src="js/media-kit.js" defer></script>
 </head>
 
-<body><a class="skip-link" href="#arcade-hours">Skip to stream schedule</a>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <div class="scroll-coin-track" aria-hidden="true"><img id="scrollCoin" class="scroll-coin"
-      src="asset/images/scroll-coin.gif"
-      alt="" width="64" height="64"></div>
-  <main class="social-page" id="socialPage">
-    <article class="arcade-card" id="home">
-      <header class="masthead"><span class="eyebrow">WELCOME TO THE ARCADE</span>
-        <h1>YOYOHIKU<span>THE ARCADE DWELLER</span></h1>
-        <p>Insert Token. Stay Awhile.</p><img class="masthead-ghost"
-          src="asset/images/arcade-ghost.jpg"
-          alt="" width="64" height="64">
-      </header>
-      <section class="retro-box" aria-label="Yoyohiku arcade menu">
-        <div class="retro-title">✦ YOYOHIKU’S ARCADE <span>PLAYER ONE</span></div>
-        <div class="retro-banner">
-          <div class="banner-copy"><span>WELCOME, TOKEN HUNTER</span>
-            <h2>NEW GAME.<br>SAME DWELLER.</h2>
-            <p>Insert Token. Stay Awhile.</p>
-          </div>
-          <img
-            src="asset/images/yoyohiku-avatar.webp"
-            alt="Yoyohiku’s VTuber avatar" width="1200" height="661">
-          <span class="banner-star" aria-hidden="true">✦</span>
+      src="asset/images/scroll-coin.gif" alt="" width="64" height="64"></div>
+
+  <div class="arcade-room">
+    <!-- The cabinet: logo marquee, avatar screen and a decorative control panel. -->
+    <header class="cabinet">
+      <div class="marquee">
+        <h1 class="logo">YoYoHiku <span class="logo-sub">Arcade</span></h1>
+        <p class="tagline">THE ARCADE DWELLER</p>
+      </div>
+      <div class="screen">
+        <img src="asset/images/yoyohiku-avatar.webp" alt="Yoyohiku’s VTuber avatar" width="1200" height="661">
+        <p class="screen-tag">PLAYER 1</p>
+        <p class="screen-caption">INSERT TOKEN. STAY AWHILE.</p>
+      </div>
+      <div class="control-panel" aria-hidden="true">
+        <span class="joystick"><span></span></span>
+        <span class="arcade-buttons"><span></span><span></span><span></span></span>
+      </div>
+    </header>
+
+    <main id="main" class="arcade-main">
+      <section class="next-stream" aria-labelledby="nextTitle">
+        <div>
+          <p class="label" id="nextLabel">NEXT SCHEDULED STREAM</p>
+          <h2 id="nextTitle">Current Cabinet</h2>
+          <p class="muted" id="nextDate"></p>
         </div>
-        <nav class="retro-menu" aria-label="Arcade menu">
-          <button type="button" data-popup="aboutPopup"><span aria-hidden="true">☺</span> About me</button>
-          <button type="button" data-popup="socialPopup"><span aria-hidden="true">✦</span> Socials</button>
-          <button type="button" data-popup="cabinetPopup"><span aria-hidden="true">▣</span> Current cabinet</button><button type="button"
-            id="scheduleToggle" aria-expanded="false" aria-controls="arcade-hours"><span aria-hidden="true">▦</span> Schedule</button>
-          <button type="button" data-popup="mediaKit" aria-controls="mediaKit" aria-haspopup="dialog"><span aria-hidden="true">✦</span> Media Kit</button>
-        </nav>
-        <div class="retro-welcome"><span class="pixel-star" aria-hidden="true">✦</span>
-          <p>CHOOSE YOUR PORTAL</p>
-          <h3>A new adventure<br>is one click away.</h3>
-          <p>MMORPG · JRPG · RPG</p><span class="welcome-label">SELECT SCHEDULE TO VIEW ARCADE HOURS</span><img
-            class="window-cat"
-            src="asset/images/pixel-cat.gif"
-            alt="Animated pixel cat" width="480" height="480">
+        <div class="countdown-wrap">
+          <strong id="countdown">Loading…</strong>
+          <span id="countdownLabel">until the next cabinet</span>
         </div>
-        <div class="retro-status">✦ <span>NEW GAME. CURRENT CABINET. SAME DWELLER.</span> ✦</div>
       </section>
-      <noscript>
-          <p class="noscript-hours">Arcade Hours: Monday, Thursday, Friday: 4–6 PM. Saturday and Sunday: JRPG Weekend, 3–5 PM. Tuesday and Wednesday: off.
-            All times Eastern.</p>
-        </noscript>
-      <section class="schedule-section" hidden id="arcade-hours" aria-labelledby="schedule-heading">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">SAVE YOUR SPOT</p>
-            <h2 id="schedule-heading">Arcade <em>Hours</em></h2>
-          </div><span class="schedule-sticker">JRPG<br>WEEKENDS ✦</span>
+
+      <a class="twitch-button" href="https://www.twitch.tv/yoyohiku" target="_blank" rel="noopener noreferrer">
+        <span aria-hidden="true">▶</span> WATCH ON TWITCH</a>
+
+      <section class="panel" aria-labelledby="select-heading">
+        <h2 class="panel-title" id="select-heading">— SELECT GAME —</h2>
+        <ul class="game-list">
+          <li><a href="https://www.youtube.com/@yoyohiku" target="_blank" rel="noopener noreferrer"><span>YouTube</span><small>@yoyohiku</small></a></li>
+          <li><a href="https://www.tiktok.com/@yoyohiku" target="_blank" rel="noopener noreferrer"><span>TikTok</span><small>@yoyohiku</small></a></li>
+          <li><a href="https://x.com/YoYoHiku" target="_blank" rel="noopener noreferrer"><span>X / Twitter</span><small>@YoYoHiku</small></a></li>
+          <li><a href="mailto:yoyohiku@gmail.com"><span>Email</span><small>business</small></a></li>
+        </ul>
+      </section>
+
+      <section class="now-playing" aria-labelledby="cabinetTitle">
+        <img src="asset/images/pixel-cat.gif" alt="" width="56" height="56">
+        <div>
+          <p class="label">NOW PLAYING</p>
+          <h2 id="cabinetTitle">AION2</h2>
+          <p class="muted" id="cabinetDescription">A brand-new MMO cabinet has activated. Experience the story with me.</p>
+          <a class="text-link" id="cabinetButton" href="https://www.twitch.tv/yoyohiku" target="_blank"
+            rel="noopener noreferrer">Visit the Arcade <span aria-hidden="true">↗</span></a>
         </div>
-        <p class="section-intro">Five days. More stories. Always another cabinet.</p>
+      </section>
+
+      <section class="panel scores" id="arcade-hours" aria-labelledby="schedule-heading">
+        <h2 class="panel-title cyan" id="schedule-heading">HIGH SCORES</h2>
+        <p class="panel-sub">ARCADE HOURS · PLANNED, NOT LIVE STATUS</p>
         <div class="schedule-controls">
-          <div class="week-control"><button id="previousWeek" type="button" aria-label="Previous week">←</button><span
-              id="weekRange"></span><button id="nextWeek" type="button" aria-label="Next week">→</button></div>
-          <div class="zone-control"><button id="thisWeek" type="button">This week</button><label for="timeZone"
-              class="sr-only">Schedule time zone</label><select id="timeZone">
+          <div class="week-control">
+            <button id="previousWeek" type="button" aria-label="Previous week">←</button>
+            <span id="weekRange"></span>
+            <button id="nextWeek" type="button" aria-label="Next week">→</button>
+          </div>
+          <div class="zone-control">
+            <button id="thisWeek" type="button">This week</button>
+            <label for="timeZone" class="sr-only">Schedule time zone</label>
+            <select id="timeZone">
               <option value="eastern">Eastern time</option>
               <option value="local">My local time</option>
-            </select></div>
-        </div>
-        <p class="timezone-note" id="zoneNote">Eastern time · EST / EDT</p>
-        <div class="schedule-grid" id="scheduleGrid"></div>
-        <div class="next-stream">
-          <div>
-            <p class="eyebrow" id="nextLabel">NEXT SCHEDULED STREAM</p>
-            <h3 id="nextTitle">Current Cabinet</h3>
-            <p id="nextDate"></p>
+            </select>
           </div>
-          <div class="countdown-wrap"><strong id="countdown">Loading hours…</strong><span id="countdownLabel">until the
-              next cabinet</span></div>
         </div>
-        <p class="schedule-note">Planned hours, not live status. Check Twitch for stream changes.</p>
+        <p class="zone-note" id="zoneNote">Eastern time · EST / EDT</p>
+        <div class="schedule-grid" id="scheduleGrid"></div>
+        <noscript>
+          <p class="noscript-hours">Mon, Thu, Fri: Current Cabinet 4–6 PM. Sat, Sun: JRPG Weekend 3–5 PM. Tue, Wed: off. All times Eastern.</p>
+        </noscript>
       </section>
-      <section class="community" aria-labelledby="community-heading"><img
-          src="asset/images/arcade-ghost.jpg"
-          width="50" height="50" alt="">
+
+      <div class="menu-buttons">
+        <button type="button" data-popup="aboutPopup" aria-haspopup="dialog">ABOUT ME</button>
+        <button type="button" class="gold" data-popup="mediaKit" aria-haspopup="dialog">MEDIA KIT</button>
+      </div>
+
+      <section class="community" aria-labelledby="community-heading">
+        <img src="asset/images/arcade-ghost.png" alt="" width="44" height="44">
         <div>
-          <p class="eyebrow">MULTIPLAYER MODE</p>
           <h2 id="community-heading">Token Hunters welcome.</h2>
-          <p>Catch stream updates and hang out with the other players on Twitch. Our community space is coming soon.</p>
+          <p class="muted">Catch stream updates and hang out with the other players on Twitch. Our community space is coming soon.</p>
         </div>
       </section>
-      <footer class="page-footer"><span>INSERT TOKEN. STAY AWHILE.</span>
+
+      <footer class="page-footer">
+        <p>NEW GAME. SAME DWELLER.</p>
         <p>Designed and coded by OgunCode © <span id="currentYear"></span></p>
       </footer>
-    </article>
-  </main>
+    </main>
+  </div>
+
   <dialog id="aboutPopup" aria-labelledby="aboutPopupTitle">
     <div class="window-bar"><span id="aboutPopupTitle">MEET THE DWELLER</span><button type="button" class="close-popup"
         aria-label="Close popup">×</button></div>
@@ -135,49 +151,6 @@
           <p>Join me for MMORPGs, JRPGs, and RPGs: big adventures, missed parries, and plenty of retries.</p>
           <p class="brand-line">New Game. Current Cabinet. Same Dweller.</p>
         </div>
-      </section>
-    </div>
-  </dialog>
-  <dialog id="socialPopup" aria-labelledby="socialPopupTitle">
-    <div class="window-bar"><span id="socialPopupTitle">CHOOSE YOUR PORTAL</span><button type="button"
-        class="close-popup" aria-label="Close popup">×</button></div>
-    <div class="popup-content">
-      <h2>Let’s stay connected.</h2>
-      <p>Find me beyond this cabinet.</p>
-      <div class="social-links">
-        <a class="social-button" href="https://www.twitch.tv/yoyohiku" target="_blank" rel="noopener noreferrer"><span
-            class="social-icon" aria-hidden="true"><svg viewBox="0 0 24 24">
-              <path d="M4 2H23V16L17 22H12L9 25V22H4V2ZM7 5V18H12V21L15 18H19L21 16V5ZM11 8H13V14H11ZM16 8H18V14H16Z" />
-            </svg></span><span>Twitch</span></a>
-        <a class="social-button" href="https://www.youtube.com/@yoyohiku" target="_blank"
-          rel="noopener noreferrer"><span class="social-icon" aria-hidden="true"><svg viewBox="0 0 24 24">
-              <rect x="1" y="4" width="22" height="16" rx="5" />
-              <path d="M10 8L17 12L10 16Z" fill="#432460" />
-            </svg></span><span>YouTube</span></a>
-        <a class="social-button" href="https://www.tiktok.com/@yoyohiku" target="_blank" rel="noopener noreferrer"><span
-            class="social-icon" aria-hidden="true">♪</span><span>TikTok</span></a>
-        <a class="social-button" href="https://x.com/YoYoHiku" target="_blank" rel="noopener noreferrer"><span
-            class="social-icon" aria-hidden="true">𝕏</span><span>X / Twitter</span></a>
-        <a class="social-button" href="mailto:yoyohiku@gmail.com"><span class="social-icon" aria-hidden="true"><svg
-              viewBox="0 0 24 24">
-              <path d="M2 4H22V20H2Z" fill="none" stroke="currentColor" stroke-width="2" />
-              <path d="M2 5L12 13L22 5" fill="none" stroke="currentColor" stroke-width="2" />
-            </svg></span><span>Email</span></a>
-
-      </div>
-    </div>
-  </dialog>
-  <dialog id="cabinetPopup" aria-labelledby="cabinetPopupTitle">
-    <div class="window-bar"><span id="cabinetPopupTitle">CURRENT CABINET</span><button type="button" class="close-popup"
-        aria-label="Close popup">×</button></div>
-    <div class="popup-content">
-      <section class="current-cabinet" id="current-cabinet" aria-labelledby="cabinetTitle">
-        <div>
-          <p class="eyebrow">NOW PLAYING</p>
-          <h2 id="cabinetTitle">AION2</h2>
-          <p id="cabinetDescription">A brand-new MMO cabinet has activated. Experience the story with me.</p>
-        </div><a class="primary-button" id="cabinetButton" href="https://www.twitch.tv/yoyohiku" target="_blank"
-          rel="noopener noreferrer">Visit the Arcade <span aria-hidden="true">↗</span></a>
       </section>
     </div>
   </dialog>
