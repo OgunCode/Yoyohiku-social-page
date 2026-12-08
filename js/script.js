@@ -61,24 +61,6 @@
     link.addEventListener("click", () => link.closest("dialog").close());
   });
 
-  const scheduleToggle = document.getElementById("scheduleToggle");
-  const scheduleSection = document.getElementById("arcade-hours");
-  function showSchedule() {
-    scheduleSection.hidden = false;
-    scheduleToggle.setAttribute("aria-expanded", "true");
-    scheduleSection.scrollIntoView({ behavior: reducedMotion.matches ? "instant" : "smooth", block: "start" });
-  }
-  scheduleToggle.addEventListener("click", () => {
-    if (scheduleSection.hidden) showSchedule();
-    else {
-      scheduleSection.hidden = true;
-      scheduleToggle.setAttribute("aria-expanded", "false");
-    }
-  });
-  document.querySelectorAll('a[href="#arcade-hours"]').forEach(link => {
-    link.addEventListener("click", showSchedule);
-  });
-
   const copyStatus = document.getElementById("copyStatus");
   document.getElementById("kitInquiry").addEventListener("close", () => {
     copyStatus.textContent = "";

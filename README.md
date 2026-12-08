@@ -1,16 +1,17 @@
 # Yoyohiku — The Arcade Dweller
 
-A retro arcade–themed social links page for the VTuber **Yoyohiku**: socials, the game currently being played ("Current Cabinet"), a weekly stream schedule with a live countdown, and a media kit for brand partners.
+A neon arcade–themed social links page for the VTuber **Yoyohiku**: socials, the game currently being played ("Current Cabinet"), a weekly stream schedule with a live countdown, and a media kit for brand partners.
 
 **Live site:** https://oguncode.github.io/Yoyohiku-social-page/ <!-- update if hosted elsewhere -->
 
 ## Features
 
+- **Neon Arcade Cabinet design:** the logo, avatar and control panel form an arcade machine; socials are a “Select Game” menu and the schedule is a “High Scores” table. On wide screens the cabinet sits beside the content.
 - **Arcade Hours schedule** with a countdown to the next stream, week-by-week browsing, and a toggle between Eastern time and the visitor's local time (handles EST/EDT automatically).
 - **Popups built on native `<dialog>`** — keyboard focus, Escape to close and backdrop click work without extra libraries.
 - **Media kit** with featured clips; only one clip plays at a time and clips pause when the kit closes.
 - **Partnership inquiry helper** that copies a message template to the clipboard, with a fallback when clipboard access is blocked.
-- **Accessibility:** skip link, labelled controls, `aria-expanded` on the schedule toggle, decorative icons hidden from screen readers, and `prefers-reduced-motion` support.
+- **Accessibility:** skip link, labelled controls, visible focus outlines, decorative icons hidden from screen readers, and `prefers-reduced-motion` support.
 - **Responsive** layout down to small phones.
 
 ## Built with
