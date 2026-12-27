@@ -36,12 +36,8 @@ body {
   font-family: var(--body);
   line-height: 1.5;
   color: var(--text);
-  background:
-    radial-gradient(ellipse 60% 40% at 50% 0%, rgba(122, 44, 214, .55), transparent 70%),
-    linear-gradient(rgba(10, 6, 24, .88), rgba(10, 6, 24, .94)),
-    var(--bg) url("../asset/images/arcade-background.webp") repeat;
-  background-size: auto, auto, 720px 360px;
-  background-attachment: fixed;
+  background: var(--bg);
+  isolation: isolate;
 }
 
 /* CRT scanlines over everything, purely decorative. */
@@ -455,7 +451,7 @@ p {
   background: linear-gradient(135deg, #2b0f55, var(--panel));
 }
 
-.now-playing img,
+ .now-playing img { flex: none; width: 68px; height: 68px; }
 
 
 .now-playing h2 {
@@ -475,7 +471,7 @@ p {
   font-size: 14px;
 }
 
-/* ---------- High scores (schedule) ---------- */
+/* Arcade Hours */
 .scores {
   border-color: var(--cyan);
   background: #05030d;
@@ -931,4 +927,51 @@ thead th {
   .scroll-coin-track {
     display: none;
   }
+}
+
+/* The same island appears on the marquee so it stays visible on phones. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(#12052c55, #0a0618b0), url("../asset/images/island.webp") center / cover;
+}
+.marquee {
+  background: linear-gradient(90deg, transparent 34%, #14063388 57%, #14063333), url("../asset/images/island.webp") center / cover;
+  padding: 0 2% 0 46%;
+  aspect-ratio: 16/9;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  container-type: inline-size;
+}
+.logo { font-size: 19cqi; -webkit-text-stroke-width: 1px; }
+.tagline { font-size: 4.5cqi; line-height: 1.6; text-shadow: 1px 2px 2px black; }
+.screen { height: auto; aspect-ratio: 1.46; }
+.screen-caption { font-size: clamp(8px, 2.5vw, 11px); background: #0a031aae; padding: 7px 0; bottom: 0; }
+.screen::after { opacity: .5; }
+.arcade-room { grid-template-columns: minmax(0,1fr); }
+@media (min-width: 900px) { .arcade-room { grid-template-columns: 420px minmax(0,1fr); } }
+@media (max-width: 899px) { .arcade-room { max-width: 580px; } }
+@media (max-height: 710px) { .cabinet { position: static; } }
+.now-playing > div, .community > div { min-width: 0; overflow-wrap: anywhere; }
+.community img { flex: none; width: 54px; height: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  .now-playing img { animation: starlight 3.4s ease-in-out infinite alternate; }
+}
+@keyframes starlight {
+  from { transform: translateY(4px); }
+  to { transform: translateY(-5px); filter: drop-shadow(0 0 6px #cf7aff); }
+}
+#audience { color: var(--gold); font-weight: 700; }
+dialog { overflow-y: auto; }
+.next-stream { background: #0d1236f5; }
+.twitch-button, .primary-button { background: #7323bd; }
+.twitch-button:hover, .primary-button:hover { background: #8931d2; }
+@media (max-width: 540px) {
+  .next-stream { flex-direction: column; align-items: stretch; }
+  .countdown-wrap { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; text-align: left; }
+  .scroll-coin-track { display: none; }
+  .screen-tag { font-size: 8px; left: 4px; top: 4px; }
 }

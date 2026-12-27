@@ -2,15 +2,49 @@
 // Wrapped in a function so these names don't leak into the global scope.
 (() => {
   'use strict';
-  // Current Cabinet is intentionally separate from the recurring stream schedule.
-  const cabinetData = {
-    game: "AION2",
-    description: "A brand-new MMO cabinet has activated. Enter the Arcade and experience the story with me.",
-    link: "https://www.twitch.tv/yoyohiku"
-  };
-  document.getElementById("cabinetTitle").textContent = cabinetData.game;
-  document.getElementById("cabinetDescription").textContent = cabinetData.description;
-  document.getElementById("cabinetButton").href = cabinetData.link;
+  // Public channel data only. Never embed a Twitch token in GitHub Pages.
+  const game = document.getElementById("cabinetTitle");
+  const description = document.getElementById("cabinetDescription");
+  const fallback = [game.textContent, description.textContent];
+  const audience = document.getElementById("audience");
+  let nextCheck = 0;
+
+  async function readChannel(field) {
+    const response = await fetch("https://decapi.me/twitch/" + field + "/yoyohiku", {
+      credentials: "omit", referrerPolicy: "no-referrer", cache: "no-store",
+      signal: AbortSignal.timeout(8000)
+    });
+    if (!response.ok) throw new Error("Channel data unavailable");
+    return (await response.text()).trim();
+  }
+
+  async function refreshGame() {
+    if (document.hidden || Date.now() < nextCheck) return;
+    nextCheck = Date.now() + 120000;
+    try {
+      const name = await readChannel("game");
+      if (!name || name.length > 120 || /[<>\r\n]|error|offline|not found|no game|not set|not playing|not currently|could not|unable|invalid|unauthorized|not authorized|rate limit|hasn't|has not|does not exist|^null$/i.test(name)) throw new Error();
+      game.textContent = name;
+      description.textContent = "Latest Twitch category · Join the Token Hunters for the next run.";
+    } catch {
+      [game.textContent, description.textContent] = fallback;
+    }
+  }
+  refreshGame();
+  document.addEventListener("visibilitychange", refreshGame);
+  setInterval(refreshGame, 120000);
+
+  document.getElementById("mediaKit").addEventListener("toggle", async event => {
+    if (!event.target.open || audience.dataset.fresh) return;
+    try {
+      const raw = await readChannel("followcount");
+      if (!/^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(raw)) return;
+      const total = Number(raw.replaceAll(",", ""));
+      if (!Number.isSafeInteger(total) || total < 1) return;
+      audience.textContent = total.toLocaleString("en-US") + " followers · refreshed via DecAPI";
+      audience.dataset.fresh = "yes";
+    } catch { /* Keep the contact link available when stats cannot be verified. */ }
+  });
   document.getElementById("currentYear").textContent = new Date().getFullYear();
   // One update per animation frame keeps scrolling smooth.
   const scrollCoin = document.getElementById("scrollCoin");
