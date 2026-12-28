@@ -975,3 +975,53 @@ dialog { overflow-y: auto; }
   .scroll-coin-track { display: none; }
   .screen-tag { font-size: 8px; left: 4px; top: 4px; }
 }
+
+
+/* Infinite Arcade refresh: the cabinet retains its shape, with the new
+   banner and the actual model screenshot rather than a recreated portrait. */
+body::after { opacity: .25; }
+body::before { background: linear-gradient(180deg, #10082080, #0b071af0 88%), url("../asset/images/island.webp") center / cover; }
+.cabinet { border: 2px solid #a855f7; background: #100a22f5; box-shadow: 0 6px 28px #080312ba, 0 0 18px #a855f73d; }
+.brand-marquee { padding: 0; display: block; aspect-ratio: auto; background: #0b071a; border-bottom: 2px solid var(--cyan); }
+.brand-marquee img { display: block; width: 100%; height: auto; }
+.screen { border: 2px solid #574087; background: #040307; aspect-ratio: 570/414; }
+.screen img { object-fit: contain; object-position: center; }
+.screen::after { opacity: .2; pointer-events: none; }
+.screen-tag { background: #120c29e8; border: 1px solid var(--cyan); color: var(--cyan); }
+.screen-caption { background: #0b071ae8; color: var(--gold); }
+.portrait img { height: auto; aspect-ratio: 570/414; object-fit: contain; background: #050308; }
+.panel { border-width: 1px; box-shadow: 0 6px 22px #04010c50; background: #160c30f5; }
+.panel-title { line-height: 1.7; }
+.hero-actions { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 12px; }
+.hero-actions a { font-size: 11px; line-height: 1.5; text-align: center; padding: 10px; min-height: 54px; }
+.shop-nav, .shop-link { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 16px; border: 1px solid var(--gold); border-radius: 10px; text-decoration: none; color: var(--gold); background: #2b1c36; font-family: var(--pixel); font-size: 11px; line-height: 1.6; transition: background .15s, color .15s; }
+.shop-nav:hover, .shop-link:hover { background: var(--gold); color: #1c1030; }
+.shop-nav img { flex: none; width: 24px; height: 24px; }
+.store-panel { display: grid; gap: 14px; border-color: #b48e51; background: linear-gradient(130deg,#241543,#180d30 54%,#1b132b); }
+.store-heading { display: flex; align-items: center; gap: 12px; }
+.store-heading img { flex: none; }
+.store-heading .label { color: var(--gold); }
+.store-heading h2 { font-size: clamp(23px, 4vw, 29px); line-height: 1.2; margin-top: 7px; }
+.store-product { display: grid; gap: 12px; grid-template-columns: minmax(0,1fr) minmax(0,1.05fr); align-items:center; padding: 12px; border: 1px solid #654d82; border-radius: 10px; background: #0c071af0; }
+.product-preview { display: grid; gap: 9px; padding: 12px; background: #281932; border-radius: 8px; }
+.preview-bubble { display: block; min-width:0; padding: 8px 9px; background: #f8e4d2; color: #57362f; font-size: 12px; border-radius: 10px 10px 10px 3px; box-shadow: 0 3px 0 #a47167; overflow-wrap: anywhere; }
+.preview-bubble b { display: block; font-size: 10px; color: #a1548a; }
+.preview-bubble.alt { background: #ffe7ed; }
+.product-category { font-size: 11px; font-weight: 700; color: var(--gold); letter-spacing: .06em; }
+.product-copy h3 { margin: 4px 0; font-size: 19px; line-height: 1.2; }
+.product-copy p { font-size: 14px; color: var(--muted); }
+.shop-link { min-height: 52px; }
+.shop-link[aria-disabled="true"] { opacity: .55; cursor: default; }
+.content-modes { display: grid; gap: 8px; }
+.content-modes a { display: flex; align-items:center; gap: 12px; padding: 11px 12px; border: 1px solid var(--line); border-radius: 8px; text-decoration: none; color: var(--text); }
+.content-modes a:hover { border-color: var(--cyan); background:#22d3ee10; }
+.mode-emblem { width: 32px; aspect-ratio:1; flex:none; display:grid; place-items:center; border: 1px solid #65508b; border-radius: 7px; color: var(--gold); background:#211242; }
+.content-modes small { display:block; color: var(--muted); font-size: 13px; }
+.content-modes strong { display:block; font-size: 16px; }
+@media(max-width:420px) {
+  .hero-actions { grid-template-columns: 1fr; }
+  .store-product { grid-template-columns: 1fr; }
+}
+
+.product-link { display: inline-block; margin-top: 8px; font-size: 14px; font-weight: 700; }
+.preview-note { text-align: center; font-size: 10px; color: #d8b4fe; }
