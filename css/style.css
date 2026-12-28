@@ -1025,3 +1025,7 @@ body::before { background: linear-gradient(180deg, #10082080, #0b071af0 88%), ur
 
 .product-link { display: inline-block; margin-top: 8px; font-size: 14px; font-weight: 700; }
 .preview-note { text-align: center; font-size: 10px; color: #d8b4fe; }
+
+/* Frame the supplied widescreen illustration without altering the original art. */
+.screen img[src$="dweller-celestial.webp"] { object-fit: cover; object-position: 86% center; }
+.portrait img[src$="dweller-celestial.webp"] { aspect-ratio: 16/9; object-fit: contain; }
