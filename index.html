@@ -28,6 +28,7 @@
   <script src="js/schedule.js" defer></script>
   <script src="js/script.js?v=arcade2" defer></script>
   <script src="js/media-kit.js" defer></script>
+  <script src="js/world-hub.js?v=2" defer></script>
 </head>
 
 <body>
@@ -69,34 +70,90 @@
       <div class="hero-actions">
         <a class="twitch-button" href="https://www.twitch.tv/yoyohiku" target="_blank" rel="noopener noreferrer">
           <span aria-hidden="true">▶</span> WATCH ON TWITCH</a>
+        <a class="hub-nav" href="#world-hub"><span aria-hidden="true">✦</span> EXPLORE WORLDS</a>
         <a class="shop-nav" href="#arcade-store">
           <img src="asset/images/winged-token.svg" alt="" width="26" height="26">
-          SHOP THE ARCADE
+          SHOP
         </a>
       </div>
 
-      <section class="panel store-panel" id="arcade-store" aria-labelledby="store-heading">
-        <div class="store-heading">
-          <img src="asset/images/winged-token.svg" alt="" width="46" height="46">
-          <div>
-            <p class="label">INFINITE ARCADE STORE</p>
-            <h2 id="store-heading">Equip your stream.</h2>
+      <section class="panel world-hub" id="world-hub" aria-labelledby="world-hub-heading">
+        <header class="hub-heading">
+          <div class="hub-heading-line"><p class="label">THE INFINITE ARCADE</p><span class="hub-sigil" aria-hidden="true">✦</span></div>
+          <h2 id="world-hub-heading">Every cabinet, another world.</h2>
+          <p>Choose a gateway to discover the adventures behind it.</p>
+        </header>
+        <div class="cabinet-grid" role="tablist" aria-label="Explore game cabinets">
+          <button class="world-cabinet world-aion" id="tab-aion" type="button" role="tab" aria-selected="true" aria-controls="world-detail" data-world="aion">
+            <span class="cabinet-marquee">MMORPG</span>
+            <span class="cabinet-display" aria-hidden="true"><span class="realm-sky"></span><span class="realm-land"></span><span class="portal-ring">✦</span></span>
+            <span class="cabinet-controls" aria-hidden="true"><i></i><b></b><b></b></span>
+            <strong class="cabinet-name">AION 2</strong>
+            <small class="cabinet-state">Explore</small>
+          </button>
+          <button class="world-cabinet world-persona" id="tab-persona" type="button" role="tab" aria-selected="false" aria-controls="world-detail" tabindex="-1" data-world="persona">
+            <span class="cabinet-marquee">JRPG</span>
+            <span class="cabinet-display" aria-hidden="true"><span class="realm-sky"></span><span class="realm-land"></span><span class="portal-ring">♠</span></span>
+            <span class="cabinet-controls" aria-hidden="true"><i></i><b></b><b></b></span>
+            <strong class="cabinet-name">Persona 5</strong>
+            <small class="cabinet-state">Explore</small>
+          </button>
+          <button class="world-cabinet world-ffxiv" id="tab-ffxiv" type="button" role="tab" aria-selected="false" aria-controls="world-detail" tabindex="-1" data-world="ffxiv">
+            <span class="cabinet-marquee">MMORPG</span>
+            <span class="cabinet-display" aria-hidden="true"><span class="realm-sky"></span><span class="realm-land"></span><span class="portal-ring">◆</span></span>
+            <span class="cabinet-controls" aria-hidden="true"><i></i><b></b><b></b></span>
+            <strong class="cabinet-name">FFXIV</strong>
+            <small class="cabinet-state">Explore</small>
+          </button>
+          <button class="world-cabinet world-current" id="tab-current" type="button" role="tab" aria-selected="false" aria-controls="world-detail" tabindex="-1" data-world="current" hidden>
+            <span class="cabinet-marquee">NEW REALM</span>
+            <span class="cabinet-display" aria-hidden="true"><span class="realm-sky"></span><span class="realm-land"></span><span class="portal-ring">✧</span></span>
+            <span class="cabinet-controls" aria-hidden="true"><i></i><b></b><b></b></span>
+            <strong class="cabinet-name">Current Cabinet</strong>
+            <small class="cabinet-state">Explore</small>
+          </button>
+        </div>
+        <div class="world-detail" id="world-detail" role="tabpanel" aria-labelledby="tab-aion" tabindex="0">
+          <div class="gate-visual" aria-hidden="true"><div class="gate-halo"></div><div class="gate-circle"><span id="world-sigil">✦</span></div><div class="gate-base"></div></div>
+          <div class="world-copy">
+            <div class="world-kicker"><span id="world-type">MMORPG</span><span id="world-current" class="world-current-note" hidden>Latest Twitch category</span></div>
+            <h3 id="world-name">AION 2</h3>
+            <p id="world-description">Discover Atreia through dungeons, first-time discoveries, and hands-on MMO guides.</p>
+            <div class="world-actions">
+              <a class="world-enter" id="world-link" href="https://www.twitch.tv/yoyohiku" target="_blank" rel="noopener noreferrer"><span id="world-link-label">Visit Twitch</span><span aria-hidden="true">↗</span></a>
+              <a class="world-secondary" id="world-secondary" href="https://oguncode.github.io/Yoyohiku-social-page/asset/video/outer-rahsanta-guide.mp4" target="_blank" rel="noopener noreferrer"><span id="world-secondary-label">Watch guide clip</span><span aria-hidden="true">▶</span></a>
+            </div>
           </div>
         </div>
-        <p class="muted">Original animated chatboxes, interactive widgets and stream assets by Yoyohiku.</p>
-        <div class="store-product">
-          <div class="product-preview" aria-label="Illustrative chat bubbles" role="img">
-            <span class="preview-bubble"><b>TokenHunter</b> Welcome to the arcade!</span>
-            <span class="preview-bubble alt"><b>Marshmallow</b> Ready for the next run!</span><small class="preview-note">Illustrative preview</small>
-          </div>
+        <p class="hub-return"><span aria-hidden="true">✦</span> New Game. Same Dweller.</p>
+      </section>
+      <section class="panel store-panel" id="arcade-store" aria-labelledby="store-heading">
+        <div class="store-heading"><img src="asset/images/winged-token.svg" alt="" width="46" height="46">
+          <div><p class="label">INFINITE ARCADE STUDIO</p><h2 id="store-heading">The Arcade Store</h2></div>
+        </div>
+        <p class="muted">Animated stream widgets and creator tools built by YoYoHiku.</p>
+        <article class="store-product">
+          <figure class="product-showcase">
+            <video id="marshmallow-demo" controls muted playsinline preload="none" width="720" height="720" poster="asset/images/marshmallow-product-poster.jpg" aria-label="Chocolate and Marshmallow Chat Box animated demonstration">
+              <source src="asset/video/marshmallow-product-demo.mp4" type="video/mp4">
+              Your browser cannot play the embedded product video.
+            </video>
+            <figcaption>Watch the animated product demo</figcaption>
+          </figure>
           <div class="product-copy">
             <span class="product-category">AVAILABLE ON KO-FI</span>
             <h3>Marshmallow Chat Box</h3>
-            <p>A chocolate-themed animated StreamElements chat widget.</p>
-            <a class="product-link" href="https://ko-fi.com/s/e21649df22" target="_blank" rel="noopener noreferrer">View product · $9.99+</a>
+            <p>Playful animated marshmallows, dipping effects and custom role expressions for your Twitch chat.</p>
+            <ul class="product-features"><li>Four customizable themes</li><li>Twitch, BTTV and FFZ emotes</li><li>StreamElements setup guide</li></ul>
+            <div class="product-purchase"><strong class="product-price">$9.99<span>+</span></strong><small>Single-creator license</small></div>
+            <a class="product-link" href="https://ko-fi.com/s/e21649df22" target="_blank" rel="noopener noreferrer">View product on Ko-fi <span aria-hidden="true">↗</span></a>
           </div>
+        </article>
+        <div class="workshop-product">
+          <div class="workshop-sigil" aria-hidden="true">✦</div>
+          <div><p class="label">IN DEVELOPMENT</p><h3>Dragon’s Den</h3><p class="muted">A magical dragon and fire-reveal scroll chat widget.</p></div>
         </div>
-        <a class="shop-link" href="https://ko-fi.com/yoyohiku/shop" target="_blank" rel="noopener noreferrer">BROWSE SHOP ON KO-FI</a>
+        <a class="shop-link" href="https://ko-fi.com/yoyohiku/shop" target="_blank" rel="noopener noreferrer">BROWSE ALL PRODUCTS ON KO-FI</a>
       </section>
 
       <section class="panel" aria-labelledby="select-heading">
